@@ -56,9 +56,16 @@ message setColor {
 }
 
 message setAction {
-    string action = 1;
+    int32 action = 1;
     int32 speed = 2;
     repeated int32 index = 3;
+}
+
+message all {
+    oneof payload {
+        setColor msg1 = 1;
+        setAction msg2 = 2;
+    }
 }
 `;
 
@@ -70,7 +77,8 @@ var selectedTimeOption = false; //controls if
 var nextState = true; //true = zapnout, false = vypnout
 var savedTimes = []; //will contain timed actions (for now on/off)
 var lastFloor = FLOORS[0]; //is used to change floors for room selection
-let protobuffMessage, setColor, setAction; //create variables for protobuf messeges 
+var protobuffMessage, setColor, setAction; //create variables for protobuf messeges 
+var num = 0;
 
 DROP_DOWN.style.display = "none";
 HEX_INPUT.value = DEFAULT_COLOR; //default color eventually will be the current color of the LEDs
@@ -96,36 +104,33 @@ ws.onclose = () => console.log("Connection closed"); //temp
 
 function initProto() {
     protobuffMessage = protobuf.parse(PROTO_SOURCE).root;
-    setColor = protobuffMessage.lookupType("PurkynkaLed.setColor");
-    setAction = protobuffMessage.lookupType("PurkynkaLed.setAction");
+    all = protobuffMessage.lookupType("PurkynkaLed.all");
 }
 
-function sendSetColor(r, g, b, indices, ws) {
-    const payload = {R: r, G: g, B: b, index: indices};
+function sendSetColor(r, g, b, indices, ws) { //im stupid :)
+    const payload = {msg1:{R: r, G: g, B: b, index: indices}};
 
-    const errMsg = setColor.verify(payload);
+    const errMsg = all.verify(payload);
     if (errMsg) throw new Error(errMsg);
 
-    const message = setColor.create(payload);
-    const buffer = setColor.encode(message).finish(); // Uint8Array
+    const message = all.create(payload);
+    const buffer = all.encode(message).finish(); // Uint8Array
     
     ws.send(buffer); // binary WebSocket frame
+    console.log(buffer);
 }
 
 function sendSetAction(action, speed, indices, ws) {
-    const payload = {action, speed, index: indices};
-    const message = setAction.create(payload);
-    const buffer = setAction.encode(message).finish();
-    ws.send(buffer);
-}
+    const PAYLOAD = {msg2:{action, speed, index: indices}};
 
-function changeColorForAll(hex) { //will change LED color through microcontroller
-    console.log(hex); //remove
-}
+    const ERRMSG = all.verify(PAYLOAD);
+    if (ERRMSG) throw new Error(ERRMSG);
 
-function roomControl () { //will be used to send room ids to change only them
-    index = this.id;
-    var color = HEX_INPUT.value;
+    const MESSAGE = all.create(PAYLOAD);
+    const BUFFER = all.encode(MESSAGE).finish(); // Uint8Array
+
+    ws.send(BUFFER); // binary WebSocket frame
+    console.log(BUFFER);
 }
 
 function applyColor(event) { //pressing button sets color for input and color wheel from saved colors
@@ -280,17 +285,31 @@ function createAnimationElement(setName, time) { //creates animation saved eleme
 
     var name = document.createElement("button");
     name.innerHTML = setName;
+    name.value = time;
     name.className = "animFile";
+    name.name = num;
+    console.log(num, setName, time);
+    name.addEventListener("click", function() {
+        sendSetAction(this.name, this.value, [1, 2, 3, 4], ws);
+        console.log(this.name, this.value, [1, 2, 3, 4], ws);
+    });
     file.appendChild(name);
 
     var timeRange = document.createElement("input");
     timeRange.type = "range";
-    timeRange.min = 1;
-    timeRange.max = 100;
-    timeRange.step = 1;
-    timeRange.value = 50;
+    timeRange.min = time;
+    timeRange.max = 100*time;
+    timeRange.step = time;
+    timeRange.value = 50*time;
+    timeRange.name = num;
     timeRange.className = "timeRange anim";
+    timeRange.addEventListener("input", function() {
+        sendSetAction(this.name, this.step, [1, 2, 3, 4], ws);
+        console.log(this.name, this.step, [1, 2, 3, 4], ws);
+    });
     file.appendChild(timeRange);
+
+    num += 1;
 }
 
 function changeState() { //changes selected action

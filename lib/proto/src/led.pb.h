@@ -18,10 +18,18 @@ typedef struct _PurkynkaLed_setColor {
 } PurkynkaLed_setColor;
 
 typedef struct _PurkynkaLed_setAction {
-    pb_callback_t action;
+    int32_t action;
     int32_t speed;
     pb_callback_t index;
 } PurkynkaLed_setAction;
+
+typedef struct _PurkynkaLed_all {
+    pb_size_t which_payload;
+    union _PurkynkaLed_all_payload {
+        PurkynkaLed_setColor msg1;
+        PurkynkaLed_setAction msg2;
+    } payload;
+} PurkynkaLed_all;
 
 
 #ifdef __cplusplus
@@ -30,9 +38,11 @@ extern "C" {
 
 /* Initializer values for message structs */
 #define PurkynkaLed_setColor_init_default        {0, 0, 0, {{NULL}, NULL}}
-#define PurkynkaLed_setAction_init_default       {{{NULL}, NULL}, 0, {{NULL}, NULL}}
+#define PurkynkaLed_setAction_init_default       {0, 0, {{NULL}, NULL}}
+#define PurkynkaLed_all_init_default             {0, {PurkynkaLed_setColor_init_default}}
 #define PurkynkaLed_setColor_init_zero           {0, 0, 0, {{NULL}, NULL}}
-#define PurkynkaLed_setAction_init_zero          {{{NULL}, NULL}, 0, {{NULL}, NULL}}
+#define PurkynkaLed_setAction_init_zero          {0, 0, {{NULL}, NULL}}
+#define PurkynkaLed_all_init_zero                {0, {PurkynkaLed_setColor_init_zero}}
 
 /* Field tags (for use in manual encoding/decoding) */
 #define PurkynkaLed_setColor_R_tag               1
@@ -42,6 +52,8 @@ extern "C" {
 #define PurkynkaLed_setAction_action_tag         1
 #define PurkynkaLed_setAction_speed_tag          2
 #define PurkynkaLed_setAction_index_tag          3
+#define PurkynkaLed_all_msg1_tag                 1
+#define PurkynkaLed_all_msg2_tag                 2
 
 /* Struct field encoding specification for nanopb */
 #define PurkynkaLed_setColor_FIELDLIST(X, a) \
@@ -53,22 +65,33 @@ X(a, CALLBACK, REPEATED, SINT32,   index,             4)
 #define PurkynkaLed_setColor_DEFAULT NULL
 
 #define PurkynkaLed_setAction_FIELDLIST(X, a) \
-X(a, CALLBACK, SINGULAR, STRING,   action,            1) \
+X(a, STATIC,   SINGULAR, INT32,    action,            1) \
 X(a, STATIC,   SINGULAR, INT32,    speed,             2) \
 X(a, CALLBACK, REPEATED, SINT32,   index,             3)
 #define PurkynkaLed_setAction_CALLBACK pb_default_field_callback
 #define PurkynkaLed_setAction_DEFAULT NULL
 
+#define PurkynkaLed_all_FIELDLIST(X, a) \
+X(a, STATIC,   ONEOF,    MESSAGE,  (payload,msg1,payload.msg1),   1) \
+X(a, STATIC,   ONEOF,    MESSAGE,  (payload,msg2,payload.msg2),   2)
+#define PurkynkaLed_all_CALLBACK NULL
+#define PurkynkaLed_all_DEFAULT NULL
+#define PurkynkaLed_all_payload_msg1_MSGTYPE PurkynkaLed_setColor
+#define PurkynkaLed_all_payload_msg2_MSGTYPE PurkynkaLed_setAction
+
 extern const pb_msgdesc_t PurkynkaLed_setColor_msg;
 extern const pb_msgdesc_t PurkynkaLed_setAction_msg;
+extern const pb_msgdesc_t PurkynkaLed_all_msg;
 
 /* Defines for backwards compatibility with code written before nanopb-0.4.0 */
 #define PurkynkaLed_setColor_fields &PurkynkaLed_setColor_msg
 #define PurkynkaLed_setAction_fields &PurkynkaLed_setAction_msg
+#define PurkynkaLed_all_fields &PurkynkaLed_all_msg
 
 /* Maximum encoded size of messages (where known) */
 /* PurkynkaLed_setColor_size depends on runtime parameters */
 /* PurkynkaLed_setAction_size depends on runtime parameters */
+/* PurkynkaLed_all_size depends on runtime parameters */
 
 #ifdef __cplusplus
 } /* extern "C" */

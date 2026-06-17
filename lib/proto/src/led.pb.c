@@ -12,4 +12,7 @@ PB_BIND(PurkynkaLed_setColor, PurkynkaLed_setColor, AUTO)
 PB_BIND(PurkynkaLed_setAction, PurkynkaLed_setAction, AUTO)
 
 
+PB_BIND(PurkynkaLed_all, PurkynkaLed_all, AUTO)
+
+
 

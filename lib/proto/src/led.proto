@@ -10,7 +10,14 @@ message setColor {
 }
 
 message setAction {
-    string action = 1;
+    int32 action = 1;
     int32 speed = 2;
     repeated sint32 index = 3;
+}
+
+message all {
+    oneof payload {
+        setColor msg1 = 1;
+        setAction msg2 = 2;
+    }
 }
