@@ -18,8 +18,8 @@
 
 CRGB leds[TOTAL_LEDS];
 
-const char *ssid = "aaa";
-const char *password = "aaa";
+const char *ssid = "Krutidrap";
+const char *password = "daniel2008";
 
 #define LED LED_BUILTIN
 
@@ -33,6 +33,9 @@ const long interval = 3000;
 
 #include "html_page.h"
 #include "functions.h"
+
+uint8_t gHue = 0;
+#include "effects.h"
 
 void setup()
 {
@@ -55,7 +58,7 @@ void setup()
   Serial.print("Local IP: ");
   Serial.println(WiFi.localIP());
 
-  //FastLED.setMaxPowerInVoltsAndMilliamps(5,20000); 
+  FastLED.setMaxPowerInVoltsAndMilliamps(5,20000); 
   FastLED.setBrightness(100);
 
   FastLED.addLeds<WS2812B, 0, GRB>(leds, 0, 115).setCorrection(TypicalLEDStrip); //budova 2 1. patro
@@ -65,8 +68,8 @@ void setup()
   FastLED.addLeds<WS2812B, 2, GRB>(leds, 115+99+123, 128).setCorrection(TypicalLEDStrip); //budova 1 2. patro
   FastLED.addLeds<WS2812B, 4, GRB>(leds, 115+99+123+128, 132).setCorrection(TypicalLEDStrip); //budova 1 3. patro
   FastLED.addLeds<WS2812B, 5, GRB>(leds, 115+99+123+128, 134).setCorrection(TypicalLEDStrip); //budova 1 4. patro
-  FastLED.addLeds<WS2812B, 6, GRB>(leds, 115+99+123+128+134, 91).setCorrection(TypicalLEDStrip); //budova 1 5. patro 1. část
-  FastLED.addLeds<WS2812B,22, GRB>(leds, 115+99+123+128+134+91, 37).setCorrection(TypicalLEDStrip); //budova 1 5. patro 2. část
+  FastLED.addLeds<WS2812B, 21, GRB>(leds, 115+99+123+128+134, 91 + 37).setCorrection(TypicalLEDStrip); //budova 1 5. patro 1. část
+  //FastLED.addLeds<WS2812B,22, GRB>(leds, 115+99+123+128+134+91, 37).setCorrection(TypicalLEDStrip); //budova 1 5. patro 2. část
 
   //FastLED.addLeds<WS2812, DATA_PIN, GRB>(leds, NUM_LEDS).setRgbw(RgbwDefault());
 

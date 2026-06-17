@@ -76,7 +76,7 @@ DROP_DOWN.style.display = "none";
 HEX_INPUT.value = DEFAULT_COLOR; //default color eventually will be the current color of the LEDs
 
 for (var i = 1; i < 5; i++) {FLOORS[i].style.display = "none";}
-/*>
+
 let ws = new WebSocket('ws://'+window.location.hostname+':81/'); 
 ws.binaryType = "arraybuffer"; // Set binary type for protobuf
 
@@ -93,7 +93,7 @@ ws.onmessage = (event) => {
 
 ws.onerror = (err) => console.error("WS error:", err);
 ws.onclose = () => console.log("Connection closed"); //temp
-*/
+
 function initProto() {
     protobuffMessage = protobuf.parse(PROTO_SOURCE).root;
     setColor = protobuffMessage.lookupType("PurkynkaLed.setColor");

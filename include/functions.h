@@ -17,9 +17,9 @@ void webpage()
 void webSocketEvent(uint8_t num, WStype_t type, uint8_t *payload, size_t welength)
 {
 
-  String payloadString = (const char *)payload;
-  Serial.print("payloadString= ");
-  Serial.println(payloadString);
+  // String payloadString = (const char *)payload;
+  // Serial.print("payloadString= ");
+  // Serial.println(payloadString);
 
   if (type == WStype_BIN)
   {
