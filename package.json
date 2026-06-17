@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "svelteesp32": "^3.1.2"
+  }
+}

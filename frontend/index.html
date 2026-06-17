@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <link rel="stylesheet" href="Style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=0", initial-scale=1.0">
+    <title>RGB Control V1</title>
+    <script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
+    <script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/protobufjs@7.X.X/dist/protobuf.min.js"></script>
+</head>
+<body>
+    <div class="colorPickers">
+        <div id="colorPicker"></div>
+        <input type="text" class="colorInputBox" id="hexInput" maxlength="7">
+        <div id="defaultColorGrid" class="colorGrid"></div>
+        <button class="createColorPreset" id="saveColor">Uložit barvu</button>
+        <button class="createColorPreset" id="deleteColor">Smazat barvu</button>
+    </div>
+
+    <div class="appGrid">
+        <div id="colorInputs" style="width: 285px;"> 
+            <div id="timeInputs" class="timeInputBackground">
+                <div id="timeInput">
+                    <input id="inputBox" type="text" pattern="[0-9]{2}:[0-9]{2}" class="timerInputBox" placeholder="Zadejte čas">
+                    <div id="dropdown" class="dropdown"></div>
+                </div>
+                
+                <div class="timeButtons">
+                    <button id="saveTime" class="genericBtn switch">Uložit</button>
+                    <button id="state" class="genericBtn switch">Vypnuto</button> 
+                </div>
+            </div>
+            <div id="timeBrowser" class="timeStorage"></div>
+        </div>
+    
+        <div id="class" class="roomGrids">
+            <div class="sideToolBar" id="window">
+                <div id="buildingSelect" style="display: flex; flex-direction: column;">
+                    <div class="roomSelectors">
+                        <label class="buildingSelectorButton"> 
+                        <input id="buildSel1" value="0" type="radio" name="building" checked>
+                        <span>přízemí</span></label>
+                        <label class="buildingSelectorButton"> 
+                        <input id="buildSel2" value="1" type="radio" name="building">
+                        <span>1. patro</span></label>
+                        <label class="buildingSelectorButton"> 
+                        <input id="buildSel3" value="2" type="radio" name="building">
+                        <span>2. patro</span></label>
+                        <label class="buildingSelectorButton"> 
+                        <input id="buildSel4" value="3" type="radio" name="building">
+                        <span>3. patro</span></label>
+                        <label class="buildingSelectorButton"> 
+                        <input id="buildSel5" value="4" type="radio" name="building">
+                        <span>4. patro</span></label>
+                    </div>
+
+                    <div id="firstFloor" class="roomGrid"></div>
+                    <div id="secondFloor" class="roomGrid"></div>
+                    <div id="thirdFloor" class="roomGrid"></div>
+                    <div id="fourthFloor" class="roomGrid"></div>
+                    <div id="fifthFloor" class="roomGrid"></div>
+
+                    <div class="coloredDiv">
+                        <button id="selectAll" class="genericBtn">Vybrat vše</button>
+                        <button id="deselectAll" class="genericBtn">Zrušit výběr</button>
+                        <button id="invertSelection" class="genericBtn" style="width: 140px;">Invertovat výběr</button>
+                        <button id="accept" class="genericBtn">Potvrdit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="otherFunctions" id="animations"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

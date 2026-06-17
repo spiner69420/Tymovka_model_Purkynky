@@ -1,0 +1,346 @@
+/*
+TO-DO:
+    better comments
+    better class names??
+*/
+
+html, body { /*makes background black removes border*/
+    background: #000000;
+    margin: 0px;
+}
+
+.colorPickers { /*puts color wheel in the top right corner with an offset //puts the input box under the color wheel*/
+    background: #171717;
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    padding: 1%;
+    gap: 10px; /*space between divs*/
+}
+
+.colorInputBox { /*changes the input size and bg color and text color*/
+    font-size: 18px;
+    padding: 2%;
+    border-radius: 10px;
+    background: #444444;
+    color: #E7E7E7;
+}
+
+.sideToolbar { /*toolbar selector for different modes bg*/
+    position: absolute;
+    background-color: #171717;
+    width: 67.58%;
+    height: 62px;
+    padding: 0.2%;
+    right: 7.26%;
+}
+
+.createColorPreset { /*button for creating a new color preset*/
+    background-color: #171717;
+    color: #E7E7E7;
+    font-size: 22px;
+    border-radius: 10px;
+    padding: 1%;
+}
+
+.colorGrid { /*grid settings for organization of color presets*/
+    display: grid;
+    grid-template-columns: repeat(7, 42px);
+    gap: 10px;
+    width: max-content;
+}
+
+.dropdown {
+    font-size: 18px;
+    position: absolute;
+    border: 1px solid black;
+    background: #272727;
+    color: #E7E7E7;
+    display: none;
+    margin: 3px;
+    padding: 2px;
+}
+
+.timerInputBox {
+    margin-bottom: 8px;
+    font-size: 18px;
+    padding: 3px;
+    border-radius: 7px;
+    background: #444444;
+    color: #E7E7E7;
+    width: 90%;
+}
+
+.timeInputBackground {
+    background-color: #171717;
+    width: 94.20%;
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 8px;
+    margin-left: 8px;
+}
+
+.timeButtons {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.timeStorage {
+    background-color: #171717;
+    width: 94.20%;
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 8px;
+    margin-left: 8px;
+    height: 84vh;
+    overflow-y: auto;    /* adds scrolling when needed */
+}
+
+.timeStorage::-webkit-scrollbar {
+    width: 10px;
+}
+
+.timeStorage::-webkit-scrollbar-track {
+    background: #171717;
+    border-radius: 10px;
+}
+
+.timeStorage::-webkit-scrollbar-thumb {
+    background: #444444;
+    border-radius: 10px;
+    border: 2px solid #171717;
+}
+
+.timeStorage::-webkit-scrollbar-thumb:hover {
+    background: #666666;
+}
+
+.storedTime {
+    display: flex;
+    background-color: #2E2E2E;
+    max-width: 96%;
+    margin-top: 8px;
+    padding: 4px;
+    border-radius: 8px;
+    height: 40px;
+}
+
+.storedTime.anim {
+    padding-right: 8px;
+    justify-content: space-between;
+}
+
+.timeRange {
+    accent-color: #676767;
+    position: relative;
+    left: 4px;
+}
+
+.timeFile {
+    font-size: 24px;
+    background-color: #545454;
+    margin: 4px;
+    border-radius: 4px;
+    padding: 2px;
+    border: #000000;
+    border-width: 2px;
+}
+
+.animFile {
+    font-size: 24px;
+    background-color: #545454;
+    margin: 4px;
+    border-radius: 4px;
+    padding: 2px;
+    border: #000000;
+    border-width: 2px;
+}
+
+.animFile:hover {
+    background-color: #606060;
+}
+
+.animFile:active {
+    background-color: #727272;
+}
+
+.appGrid {
+    display: flex;
+    gap: 8px;
+}
+
+.roomGrid {
+    display: grid;
+    gap: 8px;
+    width: max-content;
+    grid-template-columns: repeat(5, 95px);
+    margin: 4px;
+    padding: 8px;
+    background-color: #202020;
+    border-radius: 8px;
+}
+
+.roomGrids {
+    display: flex;
+    background-color: #151515;
+    border-radius: 8px;
+    margin-top: 8px;
+    padding: 8px;
+    margin-left: 8px;
+}
+
+.roomSelectors {
+    background-color: #202020;
+    border-radius: 8px;
+    padding: 4px;
+    margin: 4px;
+}
+
+.otherFunctions {
+    background-color: #171717;
+    border-radius: 8px;
+    margin-top: 8px;
+    padding: 8px;
+    max-height: 96.25vh;   /* screen height */
+    overflow-y: auto;    /* adds scrolling when needed */
+}
+
+.otherFunctions::-webkit-scrollbar {
+    width: 15px;
+}
+
+.otherFunctions::-webkit-scrollbar-track {
+    background: #171717;
+    border-radius: 10px;
+}
+
+.otherFunctions::-webkit-scrollbar-thumb {
+    background: #444444;
+    border-radius: 10px;
+    border: 2px solid #171717;
+}
+
+.otherFunctions::-webkit-scrollbar-thumb:hover {
+    background: #666666;
+}
+
+.coloredDiv {
+    position: absolute;
+    background-color: #202020;
+    border-radius: 8px;
+    padding: 8px;
+    margin-left: 4px;
+    margin-right: 4px;
+    bottom: 22px;
+    width: 506px;
+}
+
+.genericBtn { /*button for classrooms*/
+    width: 95px;
+    height: 50px;
+    background-color: #2E2E2E;
+    color: #E7E7E7;
+    border-style: solid;
+    border-width: 0px;
+    border-radius: 4px;
+    margin: 0px;
+    word-wrap: break-word;
+}
+
+.genericBtn:hover { /*what happens when you hover over the button with your mouse*/
+    background-color: #484848;
+}
+
+.genericBtn:active { /*what happens when the button is selected*/
+    background-color: #484848;
+}
+
+.roomBtn { /*button for classrooms*/
+    width: 95px;
+    height: 50px;
+    background-color: #2E2E2E;
+    color: #E7E7E7;
+    border-style: solid;
+    border-width: 0px;
+    border-radius: 4px;
+    margin: 0px;
+    word-wrap: break-word;
+}
+
+.roomBtn.selected { /*what happens when the button is selected*/
+    background-color: #484848;
+}
+
+.timeFile {
+    font-size: 24px;
+    background-color: #545454;
+    margin: 4px;
+    border-radius: 4px;
+    padding: 2px;
+    border: #000000;
+    border-width: 2px;
+}
+
+.timeFile.delete:hover {
+    background-color: #606060;
+}
+
+.timeFile.delete:active {
+    background-color: #727272;
+}
+
+.dropdown div {
+    padding: 4px;
+    cursor: pointer;
+}
+
+.dropdown div:hover {
+    background: #383838;
+}
+
+.colorBtn { /*buttons for color presets*/
+    width: 42px;
+    height: 42px;
+    border-radius: 21px;
+    border-width: 3px;
+    border-color: #FFFFFF;
+    border-style: solid;
+    background-color: #444444;
+}
+
+.colorBtn.genericBtn { /*what happes when button is clicked*/
+    border-width: 0px;
+}
+
+#buildingSelect .buildingSelectorButton { /*default page selector background and text color*/
+    background-color: #2E2E2E;;
+    color: #E7E7E7;
+}
+
+#buildingSelect label { /*page selector button position and style*/
+    float:left;
+    width:95px;
+    margin:4px;
+    border-radius:4px;
+}
+
+#buildingSelect label span { /*text style for page selector*/
+    text-align:center;
+    font-size: 24px;
+    padding: 13px 0px;
+    display:block;
+}
+
+#buildingSelect label input { /*hides standard radio selectors*/
+    position:absolute;
+    top:-20px;
+}
+
+#buildingSelect input:checked + span { /*what happens when a button is selected*/
+    background-color:#505050;
+    border-radius:4px;
+}
