@@ -290,8 +290,8 @@ function createAnimationElement(setName, time) { //creates animation saved eleme
     name.name = num;
     console.log(num, setName, time);
     name.addEventListener("click", function() {
-        sendSetAction(this.name, this.value, [1, 2, 3, 4], ws);
-        console.log(this.name, this.value, [1, 2, 3, 4], ws);
+        console.log(Number(this.name), Number(this.value), [1, 2, 3, 4], ws);
+        sendSetAction(Number(this.name), Number(this.value), [1, 2, 3, 4], ws);
     });
     file.appendChild(name);
 
@@ -304,8 +304,8 @@ function createAnimationElement(setName, time) { //creates animation saved eleme
     timeRange.name = num;
     timeRange.className = "timeRange anim";
     timeRange.addEventListener("input", function() {
-        sendSetAction(this.name, this.step, [1, 2, 3, 4], ws);
-        console.log(this.name, this.step, [1, 2, 3, 4], ws);
+        console.log(Number(this.name), Number(this.step), [1, 2, 3, 4], ws);
+        sendSetAction(Number(this.name), Number(this.step), [1, 2, 3, 4], ws);
     });
     file.appendChild(timeRange);
 
