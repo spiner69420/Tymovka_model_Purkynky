@@ -27,8 +27,8 @@ const DESELECT_ALL = document.getElementById("deselectAll");
 const INVERT_SELECTION = document.getElementById("invertSelection");
 const ACCEPT = document.getElementById("accept");
 
-const TIME_MULTIPLIER = [67, 26, 89, 20, 19, 74, 31, 58, 92, 14, 47, 63, 28, 85, 36, 51, 77, 22, 94, 40, 18, 69, 33, 57, 81, 24, 73, 46, 88, 12]; //multipliers for animation times
-const ANIMATION_NAME = ["time", "space", "bigger", "trigger", "minor", "shadow", "pulse", "flash", "twist", "glow", "shift", "bounce", "slide", "flicker", "drift", "ripple", "crash", "spark", "zoom", "rotate", "wave", "stretch", "shrink", "blur", "snap", "float", "shake", "warp", "echo", "storm"]; //animation list for now filled with temp values
+const TIME_MULTIPLIER = [0, 1, 2, 3]; //multipliers for animation times
+const ANIMATION_NAME = ["rainbow", "confetti", "bpm", "juggle"]; //animation list for now filled with temp values
 const DEFAULT_COLOR = "#FFFFFF"; //will load current color from mc
 const DEFAULT_COLOR_PRESETS = ["#DC143C", "#FF0000", "#FF4500", "#FF7F00", "#FF8C00", "#FFD700", "#FFFF00", "#BFFF00", "#ADFF2F", "#00FF00", "#00FF7F", "#20B2AA", "#00CED1", "#00FFFF", "#1E90FF", "#007FFF", "#0000FF", "#4B0082", "#8B00FF", "#FF00FF", "#FF1493"]; //list of preselected saved colors
 const ALLOWED_CHARACTERS_HEX = /^[#0-9A-F]+$/i; //used to check if it is a valid hex
